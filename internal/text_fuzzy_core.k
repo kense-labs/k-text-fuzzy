@@ -1,4 +1,4 @@
-namespace core;
+namespace text_fuzzy_core;
 import std;
 
 fn to_lower_ascii(b: u8) -> u8 {

@@ -1,6 +1,6 @@
 namespace text_fuzzy;
 import std;
-import .internal.core;
+import .internal.text_fuzzy_core;
 
 struct FuzzyMatch {
     matched:   bool = false,
@@ -24,12 +24,12 @@ fn score_match(query: const u8[:], target: const u8[:], out: FuzzyMatch&) -> i64
     var first_pos: i64 = -1;
     for t_idx in target.len {
         if q_idx >= query.len { break; }
-        if core::to_lower_ascii(target[t_idx]) == core::to_lower_ascii(query[q_idx]) {
+        if text_fuzzy_core::to_lower_ascii(target[t_idx]) == text_fuzzy_core::to_lower_ascii(query[q_idx]) {
             if first_pos < 0 { first_pos = t_idx; }
             score += 10;
             if t_idx == 0 {
                 score += 8;
-            } else if core::is_sep(target[t_idx - 1]) || (core::is_lower(target[t_idx - 1]) && core::is_upper(target[t_idx])) {
+            } else if text_fuzzy_core::is_sep(target[t_idx - 1]) || (text_fuzzy_core::is_lower(target[t_idx - 1]) && text_fuzzy_core::is_upper(target[t_idx])) {
                 score += 6;
             }
             if prev_pos >= 0 {
