@@ -1,6 +1,6 @@
 # k-text-fuzzy
 
-K0039 · 模糊评分 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0039 · 模糊评分 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 大小写无关子序列模糊评分器，按首字匹配、词边界、连续命中加分并扣除间隔惩罚；非子序列明确判为未命中。
 
@@ -11,7 +11,7 @@ K0039 · 模糊评分 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import text_fuzzy;`：
 
 ```sh
-k add kense-labs/k-text-fuzzy --version "^0.1.0"
+k add kense-labs/k-text-fuzzy --version "^0.1.1"
 k lock
 k audit
 ```
