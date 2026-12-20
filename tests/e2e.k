@@ -18,5 +18,11 @@ fn main() {
     // 03: camelCase boundary match
     var m4 = text_fuzzy::FuzzyMatch { .. };
     assert(text_fuzzy::score_match("fm", "formatMap", m4) == 0 && m4.matched && m4.score > 20);
+
+    // 04: separator & camelCase boundary bonus
+    var m5 = text_fuzzy::FuzzyMatch { .. };
+    assert(text_fuzzy::score_match("kp", "kfs_path", m5) == 0 && m5.matched && m5.score > 20);
+    assert(text_fuzzy::score_match("fm", "fooMap", m5) == 0 && m5.matched && m5.score > 20);
+    assert(text_fuzzy::fuzzy_diagnostic(0) == "ok");
     print("E2E OK");
 }
