@@ -8,12 +8,12 @@ struct FuzzyMatch {
     first_pos: i64  = -1,
 }
 
-fn fuzzy_diagnostic(rc: i64) -> const u8[:] {
+inline fn fuzzy_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "empty query not allowed";
 }
 
-fn score_match(query: const u8[:], target: const u8[:], out: FuzzyMatch&) -> i64 {
+inline fn score_match(query: const u8[:], target: const u8[:], out: FuzzyMatch&) -> i64 {
     out = FuzzyMatch { .. };
     if query.len == 0 {
         return 1;
