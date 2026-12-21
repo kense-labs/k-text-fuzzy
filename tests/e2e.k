@@ -24,5 +24,13 @@ fn main() {
     assert(text_fuzzy::score_match("kp", "kfs_path", m5) == 0 && m5.matched && m5.score > 20);
     assert(text_fuzzy::score_match("fm", "fooMap", m5) == 0 && m5.matched && m5.score > 20);
     assert(text_fuzzy::fuzzy_diagnostic(0) == "ok");
+    assert(text_fuzzy::is_subsequence("kfs", "kfs_path") && !text_fuzzy::is_subsequence("xyz", "abxy"));
+    var pos: i64[>..] = [];
+    var mp = text_fuzzy::FuzzyMatch { .. };
+    assert(text_fuzzy::match_positions("fm", "fooMap", pos, mp) == 0 && mp.matched && pos.len == 2 && pos[0] == 0 && pos[1] == 3);
+    var cs = text_fuzzy::FuzzyMatch { .. };
+    assert(text_fuzzy::score_match_case_sensitive("fM", "fooMap", cs) == 0 && cs.matched);
+    assert(text_fuzzy::score_match_case_sensitive("fm", "fooMap", cs) == 0 && !cs.matched);
+    assert(text_fuzzy::compare_match(m1, m2) == 1 && text_fuzzy::compare_match(m2, m1) == -1 && text_fuzzy::compare_match(m1, m1) == 0);
     print("E2E OK");
 }

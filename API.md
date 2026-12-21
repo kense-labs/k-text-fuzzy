@@ -3,8 +3,12 @@
 建议导入名为 `text_fuzzy`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-score_match(input, options) -> Result
-fuzzy_diagnostic(error) -> Diagnostic
+score_match(query: const u8[:], target: const u8[:], out: FuzzyMatch&) -> i64
+score_match_case_sensitive(query: const u8[:], target: const u8[:], out: FuzzyMatch&) -> i64
+match_positions(query: const u8[:], target: const u8[:], positions: i64[>..]&, out: FuzzyMatch&) -> i64
+is_subsequence(query: const u8[:], target: const u8[:]) -> bool
+compare_match(a: FuzzyMatch, b: FuzzyMatch) -> i64
+fuzzy_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

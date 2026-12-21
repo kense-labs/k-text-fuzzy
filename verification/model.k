@@ -39,4 +39,11 @@ fn main() {
         law(k, want_match, res.matched, post);
         k += 1;
     }
+    var pos: i64[>..] = [];
+    var mp = text_fuzzy::FuzzyMatch { .. };
+    let rmp = text_fuzzy::match_positions("fm", "fooMap", pos, mp);
+    law(k, true, rmp == 0 && mp.matched, pos.len == 2 && pos[0] == 0 && pos[1] == 3 && text_fuzzy::is_subsequence("fm", "fooMap")); k += 1;
+    var cs = text_fuzzy::FuzzyMatch { .. };
+    let rcs = text_fuzzy::score_match_case_sensitive("fM", "fooMap", cs);
+    law(k, true, rcs == 0 && cs.matched, text_fuzzy::compare_match(cs, mp) == 0); k += 1;
 }

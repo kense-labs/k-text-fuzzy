@@ -2,6 +2,12 @@
 
 All notable changes to `k-text-fuzzy` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `is_subsequence`, `match_positions`, `score_match_case_sensitive`, and `compare_match` to `text_fuzzy`.
+- Added early-exit length check in `score_match`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification
