@@ -2,7 +2,14 @@
   "scope": "大小写无关子序列模糊评分器，按首字匹配、词边界、连续命中加分并扣除间隔惩罚；非子序列明确判为未命中。",
   "domain": "枚举匹配与非匹配查询对、词边界与连续前缀样本，校验命中判定及前缀/边界得分严格高于分散命中。",
   "mutant": [
-    "if q_idx == query.len",
-    "if q_idx > query.len"
-  ]
+    "        if text_fuzzy_core::to_lower_ascii(target[t_idx]) == text_fuzzy_core::to_lower_ascii(query[q_idx]) {\n            if first_pos < 0 { first_pos = t_idx; }\n            score += 10;\n            if t_idx == 0 {\n                score += 8;\n            } else if text_fuzzy_core::is_sep(target[t_idx - 1]) || (text_fuzzy_core::is_lower(target[t_idx - 1]) && text_fuzzy_core::is_upper(target[t_idx])) {\n                score += 6;\n            }\n            if prev_pos >= 0 {\n                if t_idx == prev_pos + 1 {\n                    score += 5;\n                } else {\n                    score -= (t_idx - prev_pos - 1);\n                }\n            }\n            prev_pos = t_idx;\n            q_idx += 1;\n        }\n    }\n    if q_idx == query.len {",
+    "        if text_fuzzy_core::to_lower_ascii(target[t_idx]) == text_fuzzy_core::to_lower_ascii(query[q_idx]) {\n            if first_pos < 0 { first_pos = t_idx; }\n            score += 10;\n            if t_idx == 0 {\n                score += 8;\n            } else if text_fuzzy_core::is_sep(target[t_idx - 1]) || (text_fuzzy_core::is_lower(target[t_idx - 1]) && text_fuzzy_core::is_upper(target[t_idx])) {\n                score += 6;\n            }\n            if prev_pos >= 0 {\n                if t_idx == prev_pos + 1 {\n                    score += 5;\n                } else {\n                    score -= (t_idx - prev_pos - 1);\n                }\n            }\n            prev_pos = t_idx;\n            q_idx += 1;\n        }\n    }\n    if q_idx > query.len {"
+  ],
+  "verifiedBounds": {
+    "full": 18,
+    "prefix": 17,
+    "previousFull": 16,
+    "previousSource": "f3d698a44fe9b6ad123d6b206b445a8b6847f89c",
+    "preservedRowsSha256": "705814ae73773fc21332590c7faed07a1f2bac4a4be676e2ece55b0069adc9cd"
+  }
 }
